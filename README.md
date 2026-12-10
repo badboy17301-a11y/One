@@ -17,7 +17,7 @@ Apply the migrations under `supabase/migrations` to the designated Nexovanta Sup
 
 ## Accounts and release configuration
 
-Set the Supabase Authentication Site URL to the primary public domain. Allow the exact `/auth/confirm` URL on the public deployment and on any authorized development origin. Connect a transactional SMTP sender in Supabase for public registration and password recovery. Use the confirmation and recovery links in the browser that requested them when using the default PKCE templates.
+Set the Supabase Authentication Site URL to the primary public domain. Allow `/auth/confirm` and `/auth/confirm?recover=1` on each authorized origin. The existing public production alias is `https://nexovanta-nine.vercel.app`. Connect a transactional SMTP sender in Supabase for public registration and password recovery. Use the confirmation and recovery links in the browser that requested them when using the default PKCE templates.
 
 The owner of the Supabase project can grant the first staff role after identifying the intended verified account. Use its Auth UUID from the Nexovanta project. Set the role to `admin` for audit access or `operator` for day-to-day delivery.
 
@@ -25,6 +25,8 @@ The owner of the Supabase project can grant the first staff role after identifyi
 insert into public.staff_roles(user_id, role)
 values ('VERIFIED-ACCOUNT-UUID', 'admin');
 ```
+
+A staff approval can also be reserved in the private `nexovanta_private.staff_approvals` table. Supabase consumes an approval only after the corresponding email is verified. Keep these email addresses in the database.
 
 Organization owners add verified account IDs and set the workspace role. User-facing routes use the publishable key and the signed-in user’s session. Database policies enforce workspace isolation, staff workflows and private attachment access.
 
