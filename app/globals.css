@@ -208,3 +208,19 @@ th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align
   .hero h1 { font-size: clamp(2.6rem, 13.4vw, 3.55rem); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.password-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.profile-location { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
+.header-popover { position: relative; }
+.header-icon { display: flex; align-items: center; gap: 4px; min-height: 44px; min-width: 44px; justify-content: center; color: var(--teal); cursor: pointer; list-style: none; }
+.header-icon::-webkit-details-marker { display: none; }
+.account-avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--teal); background: #1b3b45; font-weight: 700; }
+.header-popover-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 9; width: min(300px, calc(100vw - 32px)); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 15px; box-shadow: 0 12px 32px #070d16bb; }
+.header-popover-panel h2 { font-size: 1.125rem; }
+.header-popover-panel .text-link { min-height: 28px; }
+.dashboard-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; }
+.action-panel { border-color: #36766a; }
+@media (max-width: 680px) {
+  .workspace-account { position: relative; }
+  .workspace-account .header-popover { position: static; }
+  .header-popover-panel { top: 100%; }
+}

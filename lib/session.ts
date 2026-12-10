@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase";
+import type { StaffRole } from "@/lib/customer";
 import { isId, type Workspace } from "@/lib/modules";
 
 export const getSession = cache(async () => {
@@ -9,7 +10,7 @@ export const getSession = cache(async () => {
   if (!user || user.is_anonymous) redirect("/account");
   const { data: staff, error } = await db.from("staff_roles").select("role").eq("user_id", user.id).maybeSingle();
   if (error) throw Error("Unable to verify workspace permissions");
-  return { db, user, staff: staff?.role as "operator" | "admin" | undefined };
+  return { db, user, staff: staff?.role as StaffRole | undefined };
 });
 
 export const getScope = cache(async (area: string, id: string) => {
@@ -19,7 +20,7 @@ export const getScope = cache(async (area: string, id: string) => {
   const operations = area === "operations";
   if (operations && !staff) notFound();
   const [space, member] = await Promise.all([
-    db.from("workspaces").select("id, name, kind").eq("id", id).maybeSingle(),
+    db.from("workspaces").select("id, name, kind, reference_no").eq("id", id).maybeSingle(),
     db.from("workspace_members").select("role").eq("workspace_id", id).eq("user_id", user.id).maybeSingle(),
   ]);
   if (space.error || member.error) throw Error("Unable to load this workspace");

@@ -12,6 +12,6 @@ export async function GET(request: NextRequest) {
   const exchange = code ? await db.auth.exchangeCodeForSession(code) :
     tokenHash && type && validTypes.includes(type) ? await db.auth.verifyOtp({ token_hash: tokenHash, type: type as EmailOtpType }) : null;
   const path = !exchange || exchange.error ? "/account?error=verification" :
-    type === "recovery" || url.searchParams.get("recover") === "1" ? "/account?mode=recover" : "/workspace";
+    type === "recovery" || url.searchParams.get("recover") === "1" ? "/account?mode=recover" : "/workspace?open=dashboard";
   return NextResponse.redirect(new URL(path, url.origin));
 }

@@ -15,6 +15,9 @@ export const findModule = (kind: string) => modules.find((module) => module.kind
 export type WorkItem = {
   id: string;
   workspace_id: string;
+  reference_no: string;
+  service_id: string | null;
+  site_id: string | null;
   kind: string;
   title: string;
   details: string;
@@ -27,7 +30,7 @@ export type WorkItem = {
   proof_path: string | null;
 };
 
-export type Workspace = { id: string; name: string; kind: "personal" | "organization" };
+export type Workspace = { id: string; reference_no: string; name: string; kind: "personal" | "organization" };
 export type Membership = { user_id: string; role: "owner" | "manager" | "member" | "viewer"; workspaces: Workspace };
 
 export const isId = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);

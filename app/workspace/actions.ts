@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { getScope, getSession } from "@/lib/session";
+import { isReference } from "@/lib/customer";
 import { findModule, isId, isInternal, type WorkItem } from "@/lib/modules";
 
 const field = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
@@ -26,12 +27,13 @@ export async function changeMember(area: string, workspace: string, mode: "add" 
   const path = base + "/team";
   const user = field(form, "user");
   const access = field(form, "role");
-  if (!isId(user) || (mode !== "remove" && !["manager","member","viewer"].includes(access))) fail(path, "member");
+  if ((!isId(user) && !(mode === "add" && isReference(user) && user.toUpperCase().startsWith("NX-USR-"))) || (mode !== "remove" && !["manager","member","viewer"].includes(access))) fail(path, "member");
   const filter = () => mode === "remove"
     ? db.from("workspace_members").delete().eq("workspace_id", workspace).eq("user_id", user).select("user_id").single()
     : db.from("workspace_members").update({ role: access }).eq("workspace_id", workspace).eq("user_id", user).select("user_id").single();
   const { error } = mode === "add"
-    ? await db.from("workspace_members").insert({ workspace_id: workspace, user_id: user, role: access })
+    ? isId(user) ? await db.from("workspace_members").insert({ workspace_id: workspace, user_id: user, role: access })
+      : await db.rpc("add_member_by_reference",{target:workspace,account_reference:user,member_role:access})
     : await filter();
   if (error) fail(path, "member");
   revalidatePath(path);
@@ -52,18 +54,21 @@ export async function createItem(area: string, workspace: string, kind: string, 
   const title = field(form, "title");
   const details = field(form, "details");
   const parent = field(form, "parent");
+  const service = field(form, "service");
+  const site = field(form, "site");
   const date = field(form, "due");
   const due = targetDate(date);
   const amount = field(form, "amount");
   const currency = field(form, "currency");
   const usesAmount = ["quotations", "payments", "orders"].includes(kind);
   if (title.length < 3 || title.length > 160 || details.length < 3 || details.length > 8000 ||
-      (parent && !isId(parent)) || (date && !due) ||
+      (parent && !isId(parent)) || (service && !isId(service)) || (site && !isId(site)) || (date && !due) ||
       (kind === "payments" && !amount) ||
       (amount && (!scope.operations || !usesAmount || !/^\d{1,12}(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0 ||
       !["PKR","USD","GBP","EUR"].includes(currency)))) fail(path, "fields");
   const { data, error } = await scope.db.from("work_items").insert({
     workspace_id: workspace, kind, title, details, parent_id: parent || null,
+    service_id: service || null, site_id: site || null,
     due_at: scope.operations || kind === "meetings" ? due : null,
     amount: amount || null, currency: amount ? currency : null,
   }).select("id").single();
@@ -142,6 +147,28 @@ export async function uploadFile(area: string, workspace: string, kind: string, 
   } else {
     await db.from("work_notes").insert({ item_id: id, body: "Attachment added: " + label + "." + extensions[file.type] });
   }
+  revalidatePath(path);
+  redirect(path + "?saved=1");
+}
+
+export async function saveOrganization(workspace: string, form: FormData) {
+  const { db, base, role, space } = await getScope("workspace", workspace);
+  if (role !== "owner" || space.kind !== "organization") notFound();
+  const path = base + "/organization";
+  const industry = field(form, "industry");
+  const contact_email = field(form, "contact_email");
+  const contact_phone = field(form, "contact_phone");
+  const city = field(form, "city");
+  const country = field(form, "country");
+  const limits: [string, number, number][] = [[industry,2,120],[contact_email,3,254],[contact_phone,7,32],[city,2,100],[country,2,100]];
+  if (limits.some(([value,min,max]) => value && (value.length<min || value.length>max)) ||
+    (contact_email && !/^[^\s@]+@[^\s@]+$/.test(contact_email)) ||
+    (contact_phone && !/^\+?[0-9 ()-]{7,32}$/.test(contact_phone))) fail(path,"fields");
+  const { error } = await db.from("workspaces").update({
+    industry: industry || null, contact_email: contact_email || null, contact_phone: contact_phone || null,
+    city: city || null, country: country || null,
+  }).eq("id",workspace).select("id").single();
+  if (error) fail(path);
   revalidatePath(path);
   redirect(path + "?saved=1");
 }

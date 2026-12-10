@@ -28,10 +28,11 @@ values ('VERIFIED-ACCOUNT-UUID', 'admin');
 
 A staff approval can also be reserved in the private `nexovanta_private.staff_approvals` table. Supabase consumes an approval only after the corresponding email is verified. Keep these email addresses in the database.
 
-Organization owners add verified account IDs and set the workspace role. User-facing routes use the publishable key and the signed-in user’s session. Database policies enforce workspace isolation, staff workflows and private attachment access.
+The founder Super Admin can grant or remove Administrator and Operator access under Operations > Staff access. Organization owners add verified customer account references and set the workspace role. User-facing routes use the publishable key and the signed-in user’s session. Database policies enforce workspace isolation, staff workflows and private attachment access.
 
 ## Operating the V1 workflows
 
+- The customer dashboard shows required actions, recent updates and service shortcuts. Operations staff can look up an exact reference for customers, workspaces, services and work records.
 - Customers and organizations file requests and support tickets, see delivery progress, review commercial records, send messages and export CSV records.
 - Nexovanta staff assess requests, create linked projects and milestones, issue quotations, preserve issued terms through linked revisions, track contracts and schedule meetings and site visits.
 - Staff record an external payment request with a currency, amount and instructions. The customer attaches proof in the payment record. Staff verify the proof or request a correction.

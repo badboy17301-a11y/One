@@ -13,10 +13,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const { db, operations } = await getScope(area, workspace);
   const kind = request.nextUrl.searchParams.get("kind");
   if (kind && !findModule(kind)) return new Response("Unknown record type", { status: 400 });
-  const records = db.from("work_items").select("id,kind,title,details,status,parent_id,created_at,due_at,amount,currency")
+  const records = db.from("work_items").select("id,reference_no,kind,title,details,status,parent_id,created_at,due_at,amount,currency")
     .eq("workspace_id", workspace).order("created_at").order("id");
   const query = kind ? records.eq("kind", kind) : records;
-  const lines = [["ID", "Type", "Title", "Details", "Status", "Related record", "Created (UTC)", "Target (UTC)", "Amount", "Currency"].map(cell).join(",")];
+  const lines = [["Reference", "ID", "Type", "Title", "Details", "Status", "Related record", "Created (UTC)", "Target (UTC)", "Amount", "Currency"].map(cell).join(",")];
   let offset = 0;
   const pageSize = 500;
   while (true) {
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     for (const row of data) {
       const module = findModule(row.kind);
       if (operations || (module && !isInternal(module) && row.status !== "Draft")) {
-        lines.push([row.id, row.kind, row.title, row.details, row.status, row.parent_id, row.created_at, row.due_at, row.amount, row.currency].map(cell).join(","));
+        lines.push([row.reference_no, row.id, row.kind, row.title, row.details, row.status, row.parent_id, row.created_at, row.due_at, row.amount, row.currency].map(cell).join(","));
       }
     }
     if (data.length < pageSize) break;
