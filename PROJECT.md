@@ -1,5 +1,9 @@
 # Nexovanta
-Technology. Simplified.
-Created by Tasneem Ulhaq.
 
-Managed technology solutions platform with customer workspaces and internal operations. Planned stack: Next.js, TypeScript, Supabase, Vercel. Keep secrets out of Git and enforce workspace isolation.
+Technology. Simplified.
+
+Founder: Tasneem Ulhaq
+
+Nexovanta manages technology delivery for organizations and individuals. Customers work with Nexovanta from initial requirements and quotation through delivery and ongoing support. Suppliers, vendors and delivery partners are coordinated by Nexovanta.
+
+Stack: Next.js App Router, TypeScript, Tailwind CSS, Supabase and Vercel.

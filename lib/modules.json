@@ -1,0 +1,320 @@
+[
+  {
+    "kind": "requests",
+    "label": "Service requests",
+    "description": "Describe an outcome and track Nexovanta’s assessment.",
+    "group": "delivery",
+    "states": [
+      "Submitted",
+      "Assessing",
+      "Scoped",
+      "In progress",
+      "Completed",
+      "Cancelled"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "tickets",
+    "label": "Support tickets",
+    "description": "Get help with an incident or ongoing service.",
+    "group": "delivery",
+    "states": [
+      "Open",
+      "Acknowledged",
+      "Investigating",
+      "Waiting on customer",
+      "Resolved",
+      "Closed"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "projects",
+    "label": "Projects",
+    "description": "Follow delivery from kickoff to handover.",
+    "group": "delivery",
+    "states": [
+      "Planned",
+      "Active",
+      "On hold",
+      "Ready for acceptance",
+      "Completed",
+      "Cancelled"
+    ],
+    "customerCreate": false,
+    "customerTransitions": [
+      [
+        "Ready for acceptance",
+        "Completed"
+      ],
+      [
+        "Ready for acceptance",
+        "Active"
+      ]
+    ]
+  },
+  {
+    "kind": "milestones",
+    "label": "Milestones",
+    "description": "Track project deliverables and acceptance.",
+    "group": "delivery",
+    "states": [
+      "Planned",
+      "In progress",
+      "Ready for review",
+      "Accepted",
+      "Changes requested"
+    ],
+    "customerCreate": false,
+    "customerTransitions": [
+      [
+        "Ready for review",
+        "Accepted"
+      ],
+      [
+        "Ready for review",
+        "Changes requested"
+      ]
+    ]
+  },
+  {
+    "kind": "quotations",
+    "label": "Quotations",
+    "description": "Review Nexovanta’s scope and pricing.",
+    "group": "commercial",
+    "states": [
+      "Draft",
+      "Issued",
+      "Accepted",
+      "Changes requested",
+      "Declined",
+      "Expired"
+    ],
+    "customerCreate": false,
+    "customerTransitions": [
+      [
+        "Issued",
+        "Accepted"
+      ],
+      [
+        "Issued",
+        "Changes requested"
+      ],
+      [
+        "Issued",
+        "Declined"
+      ]
+    ]
+  },
+  {
+    "kind": "contracts",
+    "label": "Contracts",
+    "description": "Review agreements and track execution.",
+    "group": "commercial",
+    "states": [
+      "Draft",
+      "Sent for review",
+      "Under review",
+      "Signed",
+      "Active",
+      "Ended"
+    ],
+    "customerCreate": false,
+    "customerTransitions": [
+      [
+        "Sent for review",
+        "Under review"
+      ]
+    ]
+  },
+  {
+    "kind": "payments",
+    "label": "Payments",
+    "description": "Track external payments and submit proof for verification.",
+    "group": "commercial",
+    "states": [
+      "Awaiting payment",
+      "Proof submitted",
+      "Verified",
+      "Correction required",
+      "Cancelled"
+    ],
+    "customerCreate": false,
+    "customerTransitions": []
+  },
+  {
+    "kind": "procurement",
+    "label": "Procurement requests",
+    "description": "Request technology equipment, sourcing and installation.",
+    "group": "commercial",
+    "states": [
+      "Requested",
+      "Sourcing",
+      "Quoted",
+      "Ordered",
+      "Delivered",
+      "Cancelled"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "orders",
+    "label": "Supplier orders",
+    "description": "Track internal procurement costs and fulfilment.",
+    "group": "internal",
+    "states": [
+      "Draft",
+      "Ordered",
+      "In transit",
+      "Received",
+      "Cancelled"
+    ],
+    "customerCreate": false,
+    "customerTransitions": []
+  },
+  {
+    "kind": "vendors",
+    "label": "Vendors",
+    "description": "Manage suppliers, warranties and verification.",
+    "group": "internal",
+    "states": [
+      "Under review",
+      "Approved",
+      "Suspended",
+      "Archived"
+    ],
+    "customerCreate": false,
+    "customerTransitions": []
+  },
+  {
+    "kind": "talent",
+    "label": "Talent",
+    "description": "Manage candidate screening and internal placements.",
+    "group": "internal",
+    "states": [
+      "Applied",
+      "Screening",
+      "Verified",
+      "Placed",
+      "Archived"
+    ],
+    "customerCreate": false,
+    "customerTransitions": []
+  },
+  {
+    "kind": "hiring",
+    "label": "Hiring requests",
+    "description": "Request a Nexovanta-managed search for technical talent.",
+    "group": "ecosystem",
+    "states": [
+      "Submitted",
+      "Scoping",
+      "Shortlisting",
+      "Interviewing",
+      "Filled",
+      "Closed"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "partners",
+    "label": "Partners",
+    "description": "Manage verified delivery partners and specialists.",
+    "group": "internal",
+    "states": [
+      "Under review",
+      "Verified",
+      "Active",
+      "Suspended",
+      "Archived"
+    ],
+    "customerCreate": false,
+    "customerTransitions": []
+  },
+  {
+    "kind": "academy",
+    "label": "Academy & training",
+    "description": "Request training or track a managed enrolment.",
+    "group": "ecosystem",
+    "states": [
+      "Requested",
+      "Scheduled",
+      "Enrolled",
+      "In progress",
+      "Completed",
+      "Cancelled"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "documents",
+    "label": "Documents",
+    "description": "Share files and maintain records for your workspace.",
+    "group": "collaboration",
+    "states": [
+      "Draft",
+      "Available",
+      "Archived"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "meetings",
+    "label": "Meetings & site visits",
+    "description": "Request or schedule discussions and site visits.",
+    "group": "collaboration",
+    "states": [
+      "Requested",
+      "Scheduled",
+      "Completed",
+      "Cancelled"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "sites",
+    "label": "Locations",
+    "description": "Keep organization sites, addresses and local contacts together.",
+    "group": "collaboration",
+    "states": [
+      "Active",
+      "Archived"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "reviews",
+    "label": "Service reviews",
+    "description": "Send feedback on completed delivery and resolved support.",
+    "group": "collaboration",
+    "states": [
+      "Received",
+      "Acknowledged"
+    ],
+    "customerCreate": true,
+    "customerTransitions": []
+  },
+  {
+    "kind": "assignments",
+    "label": "Assignments",
+    "description": "Track the internal team, partner or specialist responsible for work.",
+    "group": "internal",
+    "states": [
+      "Assigned",
+      "In progress",
+      "Completed",
+      "Cancelled"
+    ],
+    "customerCreate": false,
+    "customerTransitions": []
+  }
+]
