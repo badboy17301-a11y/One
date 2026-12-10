@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowUpRight, Building2, UserRound } from "lucide-react";
+import { ArrowUpRight, Building2, ClipboardList, UserRound } from "lucide-react";
 import { getSession } from "@/lib/session";
 import type { Workspace } from "@/lib/modules";
 import { Feedback, WorkspaceHeader } from "@/components/workspace";
@@ -17,7 +17,12 @@ export default async function Workspaces({ searchParams }: { searchParams: Promi
     <main className="directory stack">
       <div><p className="eyebrow">Customer portal</p><h1>My workspaces</h1><p>Open your personal workspace or manage technology for an organization.</p></div>
       <Feedback error={search.error} />
-      <div className="summary-grid">
+      <div className="workspace-card-grid">
+        {staff && <Link className="panel stack operation-entry" href="/operations">
+          <span className="icon-box"><ClipboardList size={20} /></span>
+          <div><h2>Operations</h2><p>{staff === "admin" ? "Administrator" : "Operator"}</p></div>
+          <span className="text-link split">Open delivery desk <ArrowUpRight size={15} /></span>
+        </Link>}
         {data.map((entry) => {
           const space = entry.workspaces as unknown as Workspace;
           const Icon = space.kind === "organization" ? Building2 : UserRound;

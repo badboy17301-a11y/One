@@ -18,26 +18,28 @@ export default async function Operations({ searchParams }: { searchParams: Promi
   if (spaces.error || queue.error) throw Error("Could not load operations");
   const count = spaces.count ?? 0;
   return <><WorkspaceHeader email={user.email} staff={staff} />
-    <main className="directory stack">
+    <main className="directory operations-directory stack">
       <div><p className="eyebrow">Nexovanta operations</p><h1>Delivery desk</h1><p>Review incoming work and manage customer delivery across workspaces.</p></div>
-      <section className="panel stack">
-        <h2>Needs attention</h2>
-        {queue.data.length ? <ul className="record-list">{queue.data.map((item) => <li key={item.id}>
-          <Link className="record" href={"/operations/" + item.workspace_id + "/" + item.kind + "/" + item.id}>
-            <div><strong>{item.title}</strong><p>{findModule(item.kind)?.label}</p></div><span className="badge">{item.status}</span>
-          </Link>
-        </li>)}</ul> : <p>No items in the attention queue.</p>}
-      </section>
-      <section className="panel stack">
-        <h2>Customer workspaces</h2><form className="split"><label>Search by name<input name="q" defaultValue={search} maxLength={80} /></label><button className="button secondary self-end">Search</button></form>
-        <ul className="record-list">{(spaces.data as Workspace[]).map((space) => <li key={space.id}>
-          <Link className="record" href={"/operations/" + space.id}><div><strong>{space.name}</strong><p className="capitalize">{space.kind}</p></div><ArrowUpRight size={17} /></Link>
-        </li>)}</ul>
-        {count === 0 && <p>No workspaces found.</p>}
-        <nav className="split" aria-label="Workspace pages">
-          {offset > 0 && <Link className="button secondary" href={{ query: { q: search, page: Math.floor(offset / 24) } }}>Previous</Link>}
-          {offset + 24 < count && <Link className="button secondary" href={{ query: { q: search, page: Math.floor(offset / 24) + 2 } }}>Next</Link>}
-        </nav>
-      </section>
+      <div className="operations-grid">
+        <section className="panel stack">
+          <h2>Needs attention</h2>
+          {queue.data.length ? <ul className="record-list">{queue.data.map((item) => <li key={item.id}>
+            <Link className="record" href={"/operations/" + item.workspace_id + "/" + item.kind + "/" + item.id}>
+              <div><strong>{item.title}</strong><p>{findModule(item.kind)?.label}</p></div><span className="badge">{item.status}</span>
+            </Link>
+          </li>)}</ul> : <p>No items in the attention queue.</p>}
+        </section>
+        <section className="panel stack">
+          <h2>Customer workspaces</h2><form className="search-form"><label>Search by name<input name="q" defaultValue={search} maxLength={80} /></label><button className="button secondary self-end">Search</button></form>
+          <ul className="record-list">{(spaces.data as Workspace[]).map((space) => <li key={space.id}>
+            <Link className="record" href={"/operations/" + space.id}><div><strong>{space.name}</strong><p className="capitalize">{space.kind}</p></div><ArrowUpRight size={17} /></Link>
+          </li>)}</ul>
+          {count === 0 && <p>No workspaces found.</p>}
+          <nav className="split" aria-label="Workspace pages">
+            {offset > 0 && <Link className="button secondary" href={{ query: { q: search, page: Math.floor(offset / 24) } }}>Previous</Link>}
+            {offset + 24 < count && <Link className="button secondary" href={{ query: { q: search, page: Math.floor(offset / 24) + 2 } }}>Next</Link>}
+          </nav>
+        </section>
+      </div>
     </main></>;
 }

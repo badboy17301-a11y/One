@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { Brand } from "./brand";
+import { WorkspaceMenu } from "./workspace-menu";
 import { signOut } from "@/app/account/actions";
 import { modules, groups, isInternal, formatDate, type WorkItem } from "@/lib/modules";
 
 export function WorkspaceHeader({ email, staff }: { email?: string; staff?: string }) {
   return <header className="workspace-top">
     <Brand />
-    <nav className="split" aria-label="Account">
+    <nav className="workspace-account" aria-label="Account">
       <Link href="/workspace" className="text-link">My workspaces</Link>
       {staff && <Link href="/operations" className="text-link">Operations</Link>}
-      {email && <span className="dim break-all">{email}</span>}
+      {email && <span className="dim account-email">{email}</span>}
       <form action={signOut}><button className="button secondary">Sign out</button></form>
     </nav>
   </header>;
@@ -20,8 +21,8 @@ export function WorkspaceNav({ base, current, name, operations, organization, st
 }) {
   const link = (path: string, label: string) =>
     <Link key={path} href={base + (path ? "/" + path : "")} aria-current={current === path ? "page" : undefined}>{label}</Link>;
-  const links = <nav aria-label="Workspace navigation">
-    <h2>{name}</h2>
+  const links = <nav className="workspace-side-links" aria-label="Workspace navigation">
+    <p className="workspace-nav-name">{name}</p>
     {link("", "Overview")}
     {link("activity", "Notifications")}
     {organization && link("team", "Team")}
@@ -31,7 +32,10 @@ export function WorkspaceNav({ base, current, name, operations, organization, st
       {modules.filter((module) => module.group === group && (operations || !isInternal(module))).map((module) => link(module.kind, module.label))}
     </div>)}
   </nav>;
-  return <div><aside className="sidebar desktop-nav">{links}</aside><details className="sidebar mobile-nav"><summary>Workspace menu</summary>{links}</details></div>;
+  return <div className="workspace-navigation">
+    <aside className="sidebar desktop-nav">{links}</aside>
+    <WorkspaceMenu key={base + "/" + current}>{links}</WorkspaceMenu>
+  </div>;
 }
 
 const messages: Record<string, string> = {
@@ -50,7 +54,7 @@ export function Feedback({ error, saved }: { error?: string; saved?: string }) {
 export function RecordList({ records, base, empty = "No records yet." }: { records: WorkItem[]; base: string; empty?: string }) {
   return records.length ? <ul className="record-list">
     {records.map((item) => <li key={item.id}><Link className="record" href={base + "/" + item.kind + "/" + item.id}>
-      <div><strong>{item.title}</strong><p className="dim">{formatDate(item.created_at)}</p></div><span className="badge shrink-0">{item.status}</span>
+      <div><strong>{item.title}</strong><p className="dim">{formatDate(item.created_at)}</p></div><span className="badge">{item.status}</span>
     </Link></li>)}
   </ul> : <p>{empty}</p>;
 }

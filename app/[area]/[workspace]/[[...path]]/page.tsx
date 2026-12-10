@@ -160,11 +160,14 @@ async function ModulePage({ scope, area, module, search }: { scope: Scope; area:
   const canCreate = scope.canWrite && (operations || module.customerCreate);
   return <>
     <Heading eyebrow={space.name} title={module.label} copy={module.description}>
-      <a className="button secondary" href={"/exports/" + space.id + "?area=" + area + "&kind=" + module.kind}><Download size={16} /> Export CSV</a>
+      <div className="page-actions">
+        {canCreate && <a className="button primary" href="#create"><Plus size={16} /> New record</a>}
+        <a className="button secondary" href={"/exports/" + space.id + "?area=" + area + "&kind=" + module.kind}><Download size={16} /> Export CSV</a>
+      </div>
     </Heading>
     <div className={canCreate ? "departments" : "stack"}>
       <section className="panel stack">
-        <form className="split"><label>Search titles<input name="q" defaultValue={q} maxLength={80} /></label><button className="button secondary self-end">Search</button></form>
+        <form className="search-form"><label>Search titles<input name="q" defaultValue={q} maxLength={80} /></label><button className="button secondary self-end">Search</button></form>
         <RecordList records={data as WorkItem[]} base={base} />
         <nav className="split" aria-label="Record pages">
           {page > 1 && <Link className="button secondary" href={{ query: { q, page: page - 1 } }}>Previous</Link>}
